@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlackBerry BAR Store</title>
+<style>
+body {
+  background: #eef2f5;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 18px;
+}
+header {
+  background: #172c42;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+input {
+  width: 100%;
+  padding: 13px;
+  box-sizing: border-box;
+  margin: 18px 0;
+}
+.app {
+  background: white;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+}
+a {
+  display: inline-block;
+  background: #168653;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+<header>
+  <h2>BLACKBERRY BAR STORE</h2>
+  <p>Kho ứng dụng dành cho BlackBerry 10</p>
+</header>
+
+<input id="search" placeholder="Tìm ứng dụng...">
+
+<div id="apps">
+  <div class="app">
+    <h3>Zalo</h3>
+    <p>Ứng dụng nhắn tin</p>
+    <a href="apps/zalo.bar">Tải BAR</a>
+  </div>
+
+  <div class="app">
+    <h3>Facebook</h3>
+    <p>Ứng dụng mạng xã hội</p>
+    <a href="apps/facebook.bar">Tải BAR</a>
+  </div>
+</div>
+
+<script>
+document.getElementById("search").oninput =
+function() {
+  let q = this.value.toLowerCase();
+  document.querySelectorAll(".app").forEach(app => {
+    app.style.display =
+      app.innerText.toLowerCase().includes(q)
+      ? "" : "none";
+  });
+};
+</script>
+</body>
+</html>
